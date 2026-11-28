@@ -1,0 +1,60 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Mochi Eps. 28</title>
+<style>html,body{margin:0;background:#1a0f0a}canvas{display:block;max-height:100vh;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="lib.js"></script>
+<script>
+// Eps. 28 — "Bangun Kesiangan": clock says 09:30 -> 30-second shower, sprint out -> it's dark -> clock died, it's 5 AM.
+function darkStreet(t) {
+  nightSky(t);
+  const bcol = ['#3E3558', '#463C62', '#352E4E'];
+  for (let i = 0; i < 9; i++) { const bw = 200 + (i * 53) % 90, bh = 380 + (i * 137) % 340, bx = i * 240 - 300; rr(bx, 1300 - bh, bw, bh, [16, 16, 0, 0]); fillStroke(bcol[i % 3], 9); }
+  ctx.fillStyle = '#2E2638'; ctx.fillRect(0, 1300, W, H - 1300); ctx.fillStyle = C.ink; ctx.fillRect(0, 1294, W, 12);
+  rr(870, 760, 20, 540, 6); fillStroke('#5A3322', 7); const g = ctx.createRadialGradient(880, 780, 10, 880, 780, 300); g.addColorStop(0, 'rgba(255,230,150,.6)'); g.addColorStop(1, 'rgba(255,230,150,0)'); ctx.fillStyle = g; ctx.fillRect(500, 480, 760, 700); ell(880, 760, 30, 22); ctx.fillStyle = '#FFE6A0'; ctx.fill();
+}
+runEpisode({
+  dur: 16,
+  hook: 'BANGUN TIDUR\nLANGSUNG PANIK',
+  scenes: [
+    [0, 3.5, (t, lt) => {
+      const sh = lt > .3 ? 6 : 0; ctx.translate(Math.sin(t * 80) * sh, 0);
+      bedroom(t);
+      alarmClock(155, 1130, .85, '09:30', false, t);
+      const jp = prog(lt, .2, .7);
+      drawCat({ x: 600, y: 1100 - Math.sin(jp * Math.PI) * 250, s: 1.1, eyes: lt < .2 ? 'closed' : 'wide', mouth: lt < .2 ? 'flat' : 'scream', tail: t * 8, sweat: prog(lt, .4, .8), shake: lt > .3 ? t : 0 });
+      blanket(t, 1290, 0);
+      caption('JAM 09.30?!\nTELAT BANGET!!', t, .3, 420, { size: 140, hi: [1], hiColor: '#FF8A7A', shake: 4 });
+      epPill(t, 28, 'BANGUN KESIANGAN');
+    }],
+    [3.5, 7, (t, lt) => {
+      room(t);
+      const x = 540 + Math.sin(lt * 8) * 280;
+      speedLines(t, 14, 4, 'rgba(255,255,255,.6)');
+      drawCat({ x, y: 1300, s: .9, eyes: 'determined', mouth: 'scream', run: t * 28, tail: t * 10, sweat: 1, rot: Math.cos(lt * 8) * .2, toast: lt > 1.8 });
+      caption('MANDI 30 DETIK!\nPAKE BAJU 10 DETIK!', t, 3.8, 420, { size: 110, hi: [1], fill: C.yellow, hiColor: C.white, shake: 3 });
+    }],
+    [7, 11, (t, lt) => {
+      darkStreet(t);
+      const run = lt < .9;
+      drawCat({ x: lerp(-200, 460, eOut(prog(lt, 0, .9))), y: 1170, s: 1.0, eyes: run ? 'determined' : 'wide', mouth: run ? 'flat' : 'o', run: run ? t * 26 : -1, toast: true, tail: t * 3, rot: run ? .14 : 0 });
+      caption('...KOK MASIH\nGELAP?', t, 8.1, 420, { size: 140, hi: [1], hiColor: '#C9B6FF' });
+      pill('JALANAN SEPI BANGET', W / 2, 650, C.ink, C.white, t, 9.0);
+    }],
+    [11, 16, (t, lt) => {
+      bedroom(t); ctx.fillStyle = 'rgba(30,20,50,.35)'; ctx.fillRect(0, 0, W, H);
+      alarmClock(155, 1130, .85, '09:30', false, t);
+      pill('BATERAI HABIS', 240, 900, C.red, C.white, t, 11.3);
+      drawCat({ x: 640, y: 1250, s: .95, eyes: 'flat', mouth: 'flat', tail: 0, sweat: 1, toast: true });
+      phone(860, 1300, .45, .2, () => { ctx.fillStyle = '#2A1A12'; ctx.fillRect(-94, -182, 188, 362); ctx.fillStyle = C.white; ctx.font = `900 56px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('04:45', 0, -40); ctx.font = `700 20px ${FONT}`; ctx.fillText('Senin', 0, 10); });
+      caption('JAMNYA MATI...\nBARU JAM 5 PAGI', t, 12.0, 420, { size: 125, hi: [1] });
+      endCard(t, 13.4, 'TAG TEMEN YANG', 'PERNAH KETIPU JAM!');
+    }],
+  ],
+  fx(t) { swipe(t, 3.5, .4); flash(t, 7.0, .25); iris(t, 11.0, 640, 1250, .3); },
+  music: [[0, 7.0, 1.1], [12.4, 16, .8]],
+  sfx: [['boing', .3, { g: .5 }], ['sting', .4, { g: .35 }], ['pop', .35, { f: 600 }],
+    ['whoosh', 3.3, { d: .4, g: .5 }], ['steps', 3.6, { t1: 6.8, every: .12, g: .28 }], ['splash', 4.2], ['pop', 3.85, { f: 900 }],
+    ['steps', 7.0, { t1: 7.9, every: .12, g: .3 }], ['scratch', 7.95], ['cricket', 8.6], ['cricket', 9.6], ['pop', 8.15, { f: 600 }], ['pop', 9.05, { f: 900, g: .3 }],
+    ['click', 11.3], ['pop', 11.35, { f: 700, g: .35 }], ['sad', 12.0, { g: .3 }], ['pop', 12.05, { f: 600 }], ['pop', 13.45, { f: 800, g: .4 }]],
+});
+</script></body></html>

@@ -768,6 +768,23 @@ function sunglasses(x, y, s) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
 function coffeeCup(x, y, s, t) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 8; ctx.lineCap = 'round'; for (let i = 0; i < 2; i++) { ctx.beginPath(); for (let k = 0; k < 10; k++) { const yy = -110 - k * 10, xx = -15 + i * 30 + Math.sin(k * .6 + t * 4 + i) * 8; k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); } ctx.beginPath(); ctx.moveTo(-70, -100); ctx.lineTo(70, -100); ctx.lineTo(55, 40); ctx.lineTo(-55, 40); ctx.closePath(); fillStroke(C.white, 8); rr(-72, -50, 144, 40, 6); ctx.fillStyle = '#A0653E'; ctx.fill(); ctx.restore(); }
 function boxPile(x, y, n) { for (let i = 0; i < n; i++) { const bx = x + ((i * 97) % 5 - 2) * 95, by = y - Math.floor(i / 5) * 105 - ((i * 37) % 3) * 6; rr(bx - 55, by - 95, 110, 95, 8); fillStroke('#C9965E', 7); ctx.strokeStyle = 'rgba(59,31,20,.5)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(bx, by - 95); ctx.lineTo(bx, by); ctx.stroke(); } }
 
+
+function stove(x, y, s, flame = 0, t = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-200, -40, 400, 60, 14); fillStroke('#4A3A34', 9);
+  [-90, 90].forEach(bx => { ell(bx, -44, 62, 14); fillStroke('#2A1A12', 6); });
+  rr(-60, 0, 120, 16, 6); ctx.fillStyle = '#6E6A72'; ctx.fill();
+  if (flame > 0) [-90, 90].forEach(bx => flames(t, bx, -50, .35 * flame));
+  ctx.restore();
+}
+function thought(x, y, w, h, fn) {
+  ell(x - w * .35, y + h * .62, 22, 18); fillStroke(C.white, 6); ell(x - w * .45, y + h * .82, 12, 10); fillStroke(C.white, 5);
+  ell(x, y, w / 2, h / 2); fillStroke(C.white, 9);
+  ctx.save(); ctx.translate(x, y); fn(); ctx.restore();
+}
+function checks(x, y, n, col, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.lineCap = 'round'; for (let i = 0; i < n; i++) { ctx.beginPath(); ctx.moveTo(i * 8 - 8, 0); ctx.lineTo(i * 8 - 3, 5); ctx.lineTo(i * 8 + 6, -6); ctx.stroke(); } ctx.restore(); }
+function nightSky(t) { const g = ctx.createLinearGradient(0, 0, 0, 1300); g.addColorStop(0, '#1E1B3A'); g.addColorStop(1, '#4A3F6B'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 1300); const r = rng(8); for (let i = 0; i < 50; i++) { ctx.globalAlpha = .5 + .5 * Math.sin(t * 3 + i); ell(r() * W, r() * 1000, 3, 3); ctx.fillStyle = '#FFF6D5'; ctx.fill(); } ctx.globalAlpha = 1; ell(820, 260, 70, 70); ctx.fillStyle = '#FFF3C4'; ctx.fill(); }
+
 // ======================= episode driver =======================
 // EP = { dur, scenes: [[t0, t1, fn(t, lt)]...], fx(t), sfx: [[name, t, opts]...], music: [[t0, t1, gain]...], key }
 function runEpisode(EP) {

@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Mochi Eps. 25</title>
+<style>html,body{margin:0;background:#1a0f0a}canvas{display:block;max-height:100vh;margin:auto}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="lib.js"></script>
+<script>
+// Eps. 25 — "Kompor": halfway to work -> "did I turn off the stove?!" -> runs back -> hadn't cooked anything.
+function kitchen(t) { room(t, { wx: 640 }); rr(0, 1250, W, 240, 0); fillStroke('#E8D3B5', 0); ctx.fillStyle = C.ink; ctx.fillRect(0, 1244, W, 12); }
+runEpisode({
+  dur: 16,
+  hook: 'PERNAH PANIK\nKAYAK GINI?',
+  scenes: [
+    [0, 3.5, (t, lt) => {
+      street(t, { scroll: .3 });
+      drawCat({ x: 540, y: 1170 + Math.abs(Math.sin(t * 7)) * -30, s: 1.0, eyes: 'happy', mouth: 'smile', run: t * 9, tail: t * 4 });
+      caption('BERANGKAT KERJA,\nUDAH SETENGAH JALAN', t, .2, 420, { size: 110, hi: [1] });
+      epPill(t, 25, 'KOMPOR');
+    }],
+    [3.5, 7, (t, lt) => {
+      const sh = lt > .4 ? 6 : 0; ctx.translate(Math.sin(t * 80) * sh, 0);
+      street(t, { scroll: 0 });
+      drawCat({ x: 400, y: 1170, s: 1.0, eyes: lt < .4 ? 'happy' : 'wide', mouth: lt < .4 ? 'smile' : 'scream', tail: t * 6, sweat: prog(lt, .5, .9), shake: lt > .4 ? t : 0 });
+      if (lt > .5) { const p = eBack(prog(lt, .5, .8)); ctx.save(); ctx.translate(760, 860); ctx.scale(p, p); thought(0, 0, 420, 300, () => stove(0, 40, .8, 1, t)); ctx.restore(); }
+      caption('...TADI KOMPOR\nUDAH DIMATIIN??', t, 4.0, 420, { size: 120, hi: [1], hiColor: '#FF8A7A', shake: 3 });
+    }],
+    [7, 11, (t, lt) => {
+      ctx.save(); ctx.translate(W, 0); ctx.scale(-1, 1); street(t, { scroll: 1.4 }); speedLines(t, 22, 7); ctx.restore();
+      const bob = Math.abs(Math.sin(t * 13)) * -50;
+      ctx.save(); ctx.translate(W, 0); ctx.scale(-1, 1);
+      drawCat({ x: 520, y: 1170 + bob, s: 1.0, rot: .14, eyes: 'determined', mouth: 'scream', run: t * 28, tail: t * 10, sweat: 1 });
+      ctx.restore();
+      caption('PUTER BALIK!!', t, 7.3, 430, { size: 170, fill: C.yellow, shake: 5 });
+      pill('LARI 2 KM', W / 2, 640, C.ink, C.white, t, 8.4);
+    }],
+    [11, 16, (t, lt) => {
+      kitchen(t);
+      stove(430, 1230, 1.1, 0, t);
+      drawCat({ x: 820, y: 1110, s: .85, eyes: lt < .9 ? 'wide' : 'flat', mouth: lt < .9 ? 'o' : 'flat', tail: 0, sweat: 1 });
+      pill('KOMPOR: BERSIH. PANCI: GAK ADA.', W / 2, 660, C.teal, C.white, t, 11.3);
+      caption('...HARI INI BELUM\nMASAK APA-APA', t, 12.0, 420, { size: 120, hi: [1] });
+      endCard(t, 13.4, 'TAG TEMEN YANG', 'SUKA PARNO KOMPOR!');
+    }],
+  ],
+  fx(t) { flash(t, 3.5, .2); swipe(t, 7.0, .45); iris(t, 11.0, 820, 1110, .3); },
+  music: [[0, 3.9, 1], [7.0, 11, 1.1], [12.4, 16, .8]],
+  sfx: [['steps', .2, { t1: 3.4, every: .28, g: .2 }], ['pop', .25, { f: 700 }], ['scratch', 3.9], ['sting', 4.0, { g: .35 }], ['heart', 4.6], ['heart', 5.0], ['heart', 5.4], ['heart', 5.8], ['pop', 4.05, { f: 600 }],
+    ['whoosh', 6.75, { d: .5, g: .6 }], ['steps', 7.1, { t1: 10.8, every: .12, g: .3 }], ['pop', 7.35, { f: 900 }], ['pop', 8.45, { f: 1000, g: .3 }],
+    ['slam', 11.0, { g: .4 }], ['cricket', 11.6], ['pop', 11.35, { f: 800, g: .3 }], ['sad', 12.0, { g: .3 }], ['pop', 12.05, { f: 600 }], ['pop', 13.45, { f: 800, g: .4 }]],
+});
+</script></body></html>
